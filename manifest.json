@@ -1,0 +1,17 @@
+{
+  "name": "HSE LFI Hub — Learning From Incidents",
+  "short_name": "HSE LFI Hub",
+  "description": "Company HSE Learning From Incidents platform — share, learn, and prevent reoccurrence of safety incidents.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#B91C1C",
+  "theme_color": "#B91C1C",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "categories": ["productivity", "business", "health"],
+  "lang": "en",
+  "screenshots": []
+}

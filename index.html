@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#B91C1C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HSE LFI Hub">
+<meta name="description" content="Learning From Incidents — HSE Safety Platform">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>HSE LFI Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="login-screen" class="login-screen">
+  <div class="login-bg">
+    <div class="login-stripe"></div>
+    <div class="login-stripe"></div>
+    <div class="login-stripe"></div>
+  </div>
+  <div class="login-content">
+    <div class="login-logo">
+      <div class="logo-shield">
+        <svg width="32" height="36" viewBox="0 0 32 36" fill="none">
+          <path d="M16 0L0 6V18C0 27.4 6.96 35.28 16 36C25.04 35.28 32 27.4 32 18V6L16 0Z" fill="white" fill-opacity="0.15"/>
+          <path d="M16 3L3 8V18C3 25.8 8.8 32.8 16 34C23.2 32.8 29 25.8 29 18V8L16 3Z" fill="white" fill-opacity="0.1"/>
+          <text x="16" y="23" text-anchor="middle" fill="white" font-family="Syne" font-weight="800" font-size="14">H</text>
+        </svg>
+      </div>
+      <div class="login-logo-text">
+        <span class="logo-main">HSE LFI Hub</span>
+        <span class="logo-sub">Learning From Incidents</span>
+      </div>
+    </div>
+    <div class="login-card">
+      <h2 class="login-title">Sign in to your account</h2>
+      <p class="login-desc">Access incident learnings and safety alerts for your organization.</p>
+      <div class="form-group">
+        <label class="form-label">Employee ID / Email</label>
+        <input type="email" id="login-email" class="form-input" placeholder="you@company.com" value="ahmed@company.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" id="login-pass" class="form-input" placeholder="••••••••" value="password">
+      </div>
+      <div class="login-roles">
+        <span class="roles-label">Sign in as:</span>
+        <div class="role-pills" id="role-select">
+          <div class="role-pill active" data-role="worker">Site Worker</div>
+          <div class="role-pill" data-role="supervisor">Supervisor</div>
+          <div class="role-pill" data-role="hse">HSE Manager</div>
+          <div class="role-pill" data-role="ceo">CEO</div>
+        </div>
+      </div>
+      <button class="login-btn" id="login-btn" onclick="doLogin()">
+        <span>Sign In</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <p class="login-hint">Demo: tap any role above, then Sign In</p>
+    </div>
+    <p class="login-footer">Powered by your HSE Department · v2.0</p>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="main-app" class="main-app hidden">
+
+  <!-- TOP HEADER -->
+  <header class="app-header" id="app-header">
+    <div class="header-left">
+      <div class="header-logo">
+        <svg width="20" height="22" viewBox="0 0 32 36" fill="none">
+          <path d="M16 0L0 6V18C0 27.4 6.96 35.28 16 36C25.04 35.28 32 27.4 32 18V6L16 0Z" fill="white" fill-opacity="0.3"/>
+          <text x="16" y="23" text-anchor="middle" fill="white" font-family="Syne" font-weight="800" font-size="14">H</text>
+        </svg>
+      </div>
+      <div>
+        <div class="header-title">HSE LFI Hub</div>
+        <div class="header-sub" id="header-greeting">Good morning</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="notif-btn" onclick="showScreen('notifications')" id="notif-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 17H20L18.595 15.595C18.212 15.212 18 14.697 18 14.162V11C18 8.38 16.25 6.167 13.85 5.37C13.635 4.574 12.898 4 12 4C11.102 4 10.365 4.574 10.15 5.37C7.75 6.167 6 8.38 6 11V14.162C6 14.697 5.788 15.212 5.405 15.595L4 17H9M15 17V18C15 19.657 13.657 21 12 21C10.343 21 9 19.657 9 18V17M15 17H9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="notif-count" id="notif-count">3</span>
+      </button>
+      <button class="avatar-btn" id="user-avatar-btn" onclick="showScreen('profile')">AS</button>
+    </div>
+  </header>
+
+  <!-- SCREENS CONTAINER -->
+  <div class="screens" id="screens">
+
+    <!-- HOME FEED -->
+    <div class="screen active" id="screen-home">
+      <div class="screen-scroll">
+        <div class="alert-strip" id="urgent-alert">
+          <div class="alert-icon">⚠</div>
+          <div class="alert-content">
+            <div class="alert-title">Urgent LFI — Scaffold Collapse</div>
+            <div class="alert-text">Shared by Client ABC Petroleum · Feedback required</div>
+          </div>
+          <button class="alert-cta" onclick="openIncident(0)">View</button>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-scroll">
+            <button class="filter-pill active" onclick="filterFeed(this,'all')">All</button>
+            <button class="filter-pill" onclick="filterFeed(this,'high')">High Priority</button>
+            <button class="filter-pill" onclick="filterFeed(this,'client')">Client</button>
+            <button class="filter-pill" onclick="filterFeed(this,'internal')">Internal</button>
+            <button class="filter-pill" onclick="filterFeed(this,'industry')">Industry</button>
+            <button class="filter-pill" onclick="filterFeed(this,'nearmiss')">Near Miss</button>
+          </div>
+        </div>
+
+        <div class="section-label">Latest LFIs <span id="lfi-count-badge">4 incidents</span></div>
+        <div class="feed-list" id="feed-list"></div>
+      </div>
+    </div>
+
+    <!-- INCIDENT DETAIL -->
+    <div class="screen" id="screen-detail">
+      <div class="detail-header">
+        <button class="back-btn" onclick="goBack()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Back
+        </button>
+        <button class="share-btn" onclick="shareIncident()" id="detail-share-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M8.59 13.51L15.42 17.49M15.41 6.51L8.59 10.49" stroke="currentColor" stroke-width="1.5"/></svg>
+          Share
+        </button>
+      </div>
+      <div id="detail-body" class="screen-scroll"></div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="screen" id="screen-notifications">
+      <div class="screen-scroll">
+        <div class="page-header">
+          <button class="back-btn" onclick="goBack()">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Back
+          </button>
+          <h2 class="page-title">Notifications</h2>
+        </div>
+        <div id="notif-list"></div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD (HSE Manager / CEO only) -->
+    <div class="screen" id="screen-dashboard">
+      <div class="screen-scroll">
+        <div class="page-header">
+          <h2 class="page-title">HSE Dashboard</h2>
+          <div class="page-sub">April 2026</div>
+        </div>
+        <div id="dashboard-content"></div>
+      </div>
+    </div>
+
+    <!-- NEW LFI FORM -->
+    <div class="screen" id="screen-new">
+      <div class="screen-scroll">
+        <div class="page-header">
+          <button class="back-btn" onclick="goBack()">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Back
+          </button>
+          <h2 class="page-title">Post New LFI</h2>
+        </div>
+        <div id="new-lfi-form"></div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="screen" id="screen-profile">
+      <div class="screen-scroll">
+        <div class="page-header">
+          <button class="back-btn" onclick="goBack()">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Back
+          </button>
+          <h2 class="page-title">My Profile</h2>
+        </div>
+        <div id="profile-content"></div>
+      </div>
+    </div>
+
+  </div><!-- end screens -->
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="nav-item active" data-screen="home" onclick="navTo(this,'home')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12L12 3L21 12V20C21 20.552 20.552 21 20 21H15V16H9V21H4C3.448 21 3 20.552 3 20V12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Feed</span>
+    </button>
+    <button class="nav-item" data-screen="notifications" onclick="navTo(this,'notifications')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 17H20L18.595 15.595C18.212 15.212 18 14.697 18 14.162V11C18 8.38 16.25 6.167 13.85 5.37C13.635 4.574 12.898 4 12 4C11.102 4 10.365 4.574 10.15 5.37C7.75 6.167 6 8.38 6 11V14.162C6 14.697 5.788 15.212 5.405 15.595L4 17H9M15 17V18C15 19.657 13.657 21 12 21C10.343 21 9 19.657 9 18V17M15 17H9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Alerts</span>
+    </button>
+    <button class="nav-item nav-center" data-screen="new" onclick="navTo(this,'new')" id="new-btn">
+      <div class="nav-center-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <span>New LFI</span>
+    </button>
+    <button class="nav-item" data-screen="dashboard" onclick="navTo(this,'dashboard')" id="dash-nav">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>
+      <span>Dashboard</span>
+    </button>
+    <button class="nav-item" data-screen="profile" onclick="navTo(this,'profile')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M4 20C4 17.239 7.582 15 12 15C16.418 15 20 17.239 20 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+</div><!-- end main-app -->
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<!-- MODAL OVERLAY -->
+<div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()" id="modal-box"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
